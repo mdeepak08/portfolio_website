@@ -1,0 +1,37 @@
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: "github" | "linkedin" | "email";
+}
+
+export interface ExperienceEntry {
+  dateRange: string;
+  role: string;
+  company: string;
+  location: string;
+  bullets: string[];
+  tech: string[];
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string[];
+  tech: string[];
+  links?: {
+    github?: string;
+    live?: string;
+  };
+  featured?: boolean;
+}
+
+export interface SkillCategory {
+  category: string;
+  skills: string[];
+}
