@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { Project } from "@/types";
-import { ArrowUpRightIcon } from "./Icons";
 
 interface ProjectCardProps {
   project: Project;
@@ -11,65 +10,79 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const isFeatured = index === 0;
+  const primaryLink = project.links?.live ?? project.links?.github;
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] transition-all duration-300 hover:border-white/20 hover:bg-white/[0.06] ${
-        project.featured ? "hover:shadow-[0_10px_50px_rgba(15,23,42,0.35)]" : ""
+      className={`group relative overflow-hidden border-b border-white/10 pb-8 transition-all duration-300 last:border-0 last:pb-0 ${
+        isFeatured ? "mb-10" : "mb-8"
       }`}
       aria-label={`Project: ${project.title}`}
     >
-      <div
-        className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-accent/60 via-accent/20 to-transparent"
-        aria-hidden="true"
-      />
+      <div className="relative px-6 sm:px-7">
+        <div
+          className={`absolute inset-x-0 top-0 -z-10 rounded-[2rem] bg-white/[0.04] opacity-0 transition duration-300 group-hover:opacity-100 ${
+            isFeatured ? "bottom-0" : "-bottom-2"
+          }`}
+        />
 
-      <div className="p-6 sm:p-7">
-        <div className="mb-4 flex items-start justify-between gap-4">
+        <div className={`mb-4 ${isFeatured ? "pt-6 sm:pt-7" : "pt-2"}`}>
           <div>
             <span className="block font-mono text-[11px] uppercase tracking-[0.26em] text-slate-500">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-2 text-lg font-medium leading-tight text-slate-100 transition-colors duration-200 group-hover:text-accent">
-              {project.title}
-            </h3>
-          </div>
-
-          <div className="flex gap-2 shrink-0">
-            {project.links?.github && (
+            {primaryLink ? (
               <a
-                href={project.links.github}
-                aria-label={`${project.title} GitHub repository`}
+                href={primaryLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 text-slate-500 transition-colors hover:text-accent"
+                className={`heading-display mt-2 inline-flex items-center gap-2 font-semibold leading-tight text-slate-100 transition-colors duration-200 hover:text-accent ${isFeatured ? "text-2xl sm:text-[1.9rem]" : "text-lg"}`}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                </svg>
+                <span>{project.title}</span>
+                <span className="inline-flex transition duration-300 group-hover:translate-x-0.5">
+                  ↗
+                </span>
               </a>
-            )}
-            {project.links?.live && (
-              <a
-                href={project.links.live}
-                aria-label={`${project.title} live demo`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 text-slate-500 transition-colors hover:text-accent"
-              >
-                <ArrowUpRightIcon />
-              </a>
+            ) : (
+              <h3 className={`heading-display mt-2 font-semibold leading-tight text-slate-100 ${isFeatured ? "text-2xl sm:text-[1.9rem]" : "text-lg"}`}>
+                {project.title}
+              </h3>
             )}
           </div>
         </div>
 
-        <p className="mb-4 text-sm leading-relaxed text-slate-400">
+        <p className={`mb-4 leading-relaxed text-slate-400 ${isFeatured ? "max-w-2xl text-base" : "text-sm"}`}>
           {project.tagline}
         </p>
 
+        {project.impact ? (
+          <p className={`mb-4 max-w-2xl leading-relaxed text-slate-200 ${isFeatured ? "text-base" : "text-sm"}`}>
+            {project.impact}
+          </p>
+        ) : null}
+
+        {isFeatured ? (
+          <p className="mb-5 max-w-2xl text-sm leading-relaxed text-slate-300">
+            {project.summary ?? project.description[0]}
+          </p>
+        ) : project.summary ? (
+          <p className="mb-5 max-w-2xl text-sm leading-relaxed text-slate-300">
+            {project.summary}
+          </p>
+        ) : null}
+
+        {project.status ? (
+          <div className="mb-5">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">
+              {project.status}
+            </span>
+          </div>
+        ) : null}
+
         <div
           className={`overflow-hidden transition-all duration-400 ${
-            isExpanded ? "mb-5 max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+            isExpanded ? "mb-5 max-h-[540px] opacity-100" : "max-h-0 opacity-0"
           }`}
           aria-hidden={!isExpanded}
         >
@@ -91,15 +104,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           </ul>
         </div>
 
-        <div className="flex items-end justify-between gap-4">
-          <div className="flex flex-wrap gap-1.5" aria-label="Technologies">
-            {project.tech.map((t) => (
-              <span key={t} className="tech-tag">
-                {t}
-              </span>
-            ))}
-          </div>
-
+        <div className="flex justify-end pb-2">
           <button
             onClick={() => setIsExpanded(!isExpanded)}
             aria-expanded={isExpanded}
@@ -108,7 +113,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 ? `Collapse ${project.title} details`
                 : `Expand ${project.title} details`
             }
-            className="shrink-0 rounded-full border border-white/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-slate-300 transition-colors hover:border-accent/50 hover:text-accent whitespace-nowrap"
+            className="text-link-arrow shrink-0 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em]"
           >
             {isExpanded ? "← Less" : "More →"}
           </button>

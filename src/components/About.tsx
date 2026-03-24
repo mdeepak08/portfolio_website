@@ -3,7 +3,7 @@ import SectionWrapper from "./SectionWrapper";
 export default function About() {
   return (
     <SectionWrapper id="about" title="About">
-      <div className="space-y-5">
+      <div className="max-w-2xl space-y-5">
         <p className="leading-relaxed text-slate-300">
           I&apos;m a computer engineer finishing my{" "}
           <span className="font-medium text-slate-100">
@@ -11,7 +11,7 @@ export default function About() {
           </span>{" "}
           (graduating May 2026, GPA 3.70), having completed my B.Tech in ECE at
           SASTRA University in India. My work sits at the intersection of
-          machine intelligence and production software — I care about systems
+          machine intelligence and production software - I care about systems
           that are not just smart, but{" "}
           <span className="font-medium text-accent">
             reliable, verifiable, and shippable
@@ -22,11 +22,11 @@ export default function About() {
         <p className="leading-relaxed text-slate-300">
           Currently, I&apos;m deep in{" "}
           <span className="font-medium text-slate-100">
-            agentic AI systems, LLMs, RAG pipelines, and multimodal learning
+          agentic AI systems, LLMs, RAG pipelines, and multimodal learning
           </span>
           . Most recently I was a Software Engineer at{" "}
           <span className="font-medium text-slate-100">MyMem</span>, where I
-          built an LLM-backed agentic retrieval pipeline — citation-grounded,
+          built an LLM-backed agentic retrieval pipeline - citation-grounded,
           streamed, and production-deployed.
         </p>
 
@@ -34,7 +34,7 @@ export default function About() {
           My engineering philosophy: understand the problem fully before
           reaching for a framework. I&apos;ve trained transformers from scratch,
           built REST platforms from zero, and deployed containerized agents to
-          Kubernetes — because knowing how something works underneath makes you
+          Kubernetes - because knowing how something works underneath makes you
           dramatically better at building on top of it.
         </p>
 
@@ -44,7 +44,26 @@ export default function About() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <div className="mt-10 grid max-w-3xl gap-6 border-t border-white/10 pt-8 sm:grid-cols-[1.1fr_1fr]">
+        <div className="space-y-4">
+          <p className="eyebrow-label">Selected Proof</p>
+          <ul className="space-y-3 text-sm leading-relaxed text-slate-400" role="list">
+            <li className="proof-row">
+              <span className="proof-label">Recent role</span>
+              <span className="proof-value">Software Engineer at MyMem</span>
+            </li>
+            <li className="proof-row">
+              <span className="proof-label">Core strengths</span>
+              <span className="proof-value">Agents, retrieval, multimodal systems</span>
+            </li>
+            <li className="proof-row">
+              <span className="proof-label">Engineering style</span>
+              <span className="proof-value">Reliable, verifiable, deployment-ready</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="grid gap-4">
         <EducationCard
           degree="MS, Computer Engineering"
           school="New York University"
@@ -55,6 +74,7 @@ export default function About() {
           school="SASTRA University"
           detail="India"
         />
+        </div>
       </div>
     </SectionWrapper>
   );
@@ -70,7 +90,7 @@ function EducationCard({
   detail: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition duration-300 hover:border-white/20 hover:bg-white/[0.07]">
+    <div className="border-l border-white/10 pl-4 transition duration-300 hover:border-accent/40">
       <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-accent/80">
         {degree}
       </p>

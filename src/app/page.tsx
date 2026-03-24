@@ -23,7 +23,7 @@ export default function Home() {
 
           <main
             id="content"
-            className="pt-16 lg:w-[52%] lg:py-24"
+            className="page-enter pt-16 lg:w-[52%] lg:py-16 xl:py-20 2xl:py-24"
             role="main"
             aria-label="Portfolio content"
           >

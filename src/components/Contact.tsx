@@ -34,11 +34,11 @@ export default function Contact() {
 
   return (
     <SectionWrapper id="contact" title="Contact">
-      <div>
+      <div className="max-w-2xl">
         <p className="mb-2 leading-relaxed text-slate-300">
           I&apos;m open to roles in AI/ML engineering, full-stack development,
-          and research engineering. If you have something interesting — a
-          problem worth solving, a role worth exploring, or just want to talk —
+          and research engineering. If you have something interesting - a
+          problem worth solving, a role worth exploring, or just want to talk -
           reach out.
         </p>
         <p className="mb-10 text-sm text-slate-400">
@@ -53,7 +53,7 @@ export default function Contact() {
               aria-label={social.label}
               target={social.icon !== "email" ? "_blank" : undefined}
               rel={social.icon !== "email" ? "noopener noreferrer" : undefined}
-              className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 font-mono text-sm text-slate-200 transition-all duration-200 hover:border-accent/50 hover:text-accent"
+              className="button-secondary group"
             >
               <span className="text-slate-500 transition-colors group-hover:text-accent">
                 <SocialIcon icon={social.icon} />
@@ -63,7 +63,7 @@ export default function Contact() {
           ))}
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm sm:p-7">
+        <div className="border-t border-white/10 pt-8">
           <h3 className="mb-6 font-mono text-sm font-semibold tracking-[0.22em] text-slate-100">
             Send a message
           </h3>
@@ -107,7 +107,7 @@ export default function Contact() {
               />
               <button
                 type="submit"
-                className="mt-4 rounded-full bg-accent px-6 py-3 font-mono text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-cyan-300 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                className="button-primary mt-4"
               >
                 Send Message →
               </button>
@@ -144,7 +144,7 @@ function FormField({
   placeholder?: string;
 }) {
   const baseClass =
-    "w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 font-mono text-sm text-slate-200 placeholder:text-slate-500 transition-colors duration-200 focus:border-accent/60 focus:outline-none";
+    "w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 font-mono text-sm text-slate-200 placeholder:text-slate-500 transition-colors duration-200 focus:border-accent/60 focus:outline-none";
 
   return (
     <div>

@@ -8,20 +8,23 @@ export default function Experience() {
         {experience.map((entry, i) => (
           <article
             key={i}
-            className="group relative mb-6 grid gap-4 rounded-3xl px-4 py-5 transition duration-300 md:grid-cols-8 md:gap-6 lg:hover:!opacity-100 lg:group-hover/list:opacity-50"
+            className="group relative mb-8 grid gap-4 border-b border-white/10 pb-8 transition duration-300 last:border-0 last:pb-0 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8 lg:hover:!opacity-100 lg:group-hover/list:opacity-45"
           >
-            <div className="absolute inset-0 -z-10 rounded-3xl border border-transparent bg-white/[0.02] opacity-0 transition duration-300 group-hover:border-white/10 group-hover:bg-white/[0.05] group-hover:opacity-100" />
+            <div className="absolute -inset-x-4 -inset-y-3 -z-10 rounded-3xl bg-white/[0.04] opacity-0 transition duration-300 group-hover:opacity-100" />
 
-            <div className="md:col-span-2">
-              <time className="font-mono text-xs uppercase tracking-[0.22em] text-slate-500">
+            <div>
+              <time className="[font-family:var(--font-cormorant-garamond)] whitespace-nowrap text-[1.05rem] font-semibold tracking-[0.08em] text-slate-300/90 md:text-[1.15rem]">
                 {entry.dateRange}
               </time>
             </div>
 
-            <div className="md:col-span-6">
+            <div>
               <header>
-                <h3 className="text-base font-medium leading-snug text-slate-100 transition duration-300 group-hover:text-accent">
-                  {entry.role}
+                <h3 className="heading-display inline-flex items-center gap-2 text-[1.02rem] font-semibold leading-snug text-slate-100 transition duration-300 group-hover:text-accent">
+                  <span>{entry.role}</span>
+                  <span className="inline-flex -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                    ↗
+                  </span>
                 </h3>
                 <p className="mt-1 text-sm text-slate-300">
                   {entry.company}
@@ -30,6 +33,12 @@ export default function Experience() {
                   </span>
                 </p>
               </header>
+
+              {entry.highlight ? (
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+                  {entry.highlight}
+                </p>
+              ) : null}
 
               <ul className="mt-4 space-y-3" role="list">
                 {entry.bullets.map((bullet, j) => (
@@ -47,14 +56,6 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
-                {entry.tech.map((t) => (
-                  <span key={t} className="tech-tag">
-                    {t}
-                  </span>
-                ))}
-              </div>
             </div>
           </article>
         ))}

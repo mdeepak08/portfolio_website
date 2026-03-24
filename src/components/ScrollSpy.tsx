@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 
 interface ScrollSpyProps {
   sectionIds: string[];
@@ -9,30 +9,48 @@ interface ScrollSpyProps {
 
 export default function ScrollSpy({ sectionIds, children }: ScrollSpyProps) {
   const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? "");
-  const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
 
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
+    if (sections.length === 0) {
+      return;
+    }
+
+    let ticking = false;
+
+    const updateActiveSection = () => {
+      const probe = window.innerHeight * 0.32;
+      let nextActive = sections[0].id;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= probe) {
+          nextActive = section.id;
         }
-      },
-      {
-        rootMargin: "-22% 0px -65% 0px",
-        threshold: 0,
       }
-    );
 
-    sections.forEach((section) => observerRef.current?.observe(section));
+      setActiveId((current) => (current === nextActive ? current : nextActive));
+      ticking = false;
+    };
 
-    return () => observerRef.current?.disconnect();
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActiveSection);
+        ticking = true;
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [sectionIds]);
 
   return <>{children(activeId)}</>;

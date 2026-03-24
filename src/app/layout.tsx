@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond } from "next/font/google";
 import { Inter } from "next/font/google";
 import { JetBrains_Mono } from "next/font/google";
+import { Sora } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/data";
 
@@ -14,6 +16,20 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--font-cormorant-garamond",
+  display: "swap",
+  weight: ["500", "600"],
+});
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora",
+  display: "swap",
+  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -68,7 +84,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable} ${cormorantGaramond.variable} ${sora.variable}`}
+    >
       <body className="bg-bg font-sans text-text antialiased overflow-x-hidden">
         {children}
       </body>

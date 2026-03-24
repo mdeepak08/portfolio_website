@@ -5,11 +5,14 @@ import SectionWrapper from "./SectionWrapper";
 export default function Projects() {
   return (
     <SectionWrapper id="projects" title="Projects">
-      <p className="max-w-2xl text-sm leading-relaxed text-slate-400">
-        Selected work — click{" "}
-        <span className="font-mono text-accent">More →</span> on any card to
-        expand the full case study.
-      </p>
+      <div className="max-w-3xl border-t border-white/10 pt-6">
+        <p className="eyebrow-label">Selected Case Studies</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+          These projects are the strongest examples of how I think through
+          applied AI systems: model design, retrieval quality, operator-facing
+          UX, and the infrastructure needed to ship them reliably.
+        </p>
+      </div>
 
       <div className="mt-8 space-y-5">
         {projects.map((project, i) => (

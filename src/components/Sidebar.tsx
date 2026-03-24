@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { navLinks, socialLinks, siteConfig } from "@/lib/data";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./Icons";
 import ScrollSpy from "./ScrollSpy";
@@ -17,52 +18,106 @@ function SocialIcon({ icon }: { icon: "github" | "linkedin" | "email" }) {
 
 export default function Sidebar() {
   const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+  const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
+    <header className="desktop-rail relative min-h-[calc(100svh-6rem)] pb-12 lg:sticky lg:top-0 lg:flex lg:h-[100svh] lg:w-[48%] lg:flex-col lg:justify-between lg:py-12 xl:py-16 2xl:py-24">
       <ScrollSpy sectionIds={sectionIds}>
         {(activeId) => (
           <>
-            <div>
-              <a href="#" className="inline-block" aria-label="Back to top">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.3em] text-accent/80">
+            <motion.div
+              className="desktop-rail-main relative z-10 max-w-xl"
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: {
+                    staggerChildren: 0.08,
+                    delayChildren: 0.08,
+                  },
+                },
+              }}
+            >
+              <motion.a
+                href="#"
+                className="inline-block"
+                aria-label="Back to top"
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+                }}
+              >
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.34em] text-accent/80">
                   Deepak M
                 </p>
-                <h1 className="mt-4 max-w-xl text-4xl font-bold tracking-tight text-heading sm:text-5xl xl:text-6xl">
+                <h1 className="desktop-rail-title heading-display mt-4 max-w-lg text-4xl font-bold tracking-tight text-heading sm:text-5xl xl:text-[4.35rem] xl:leading-[0.95]">
                   {siteConfig.name}
                 </h1>
-              </a>
+              </motion.a>
 
-              <div className="mt-4 max-w-xl space-y-4">
-                <h2 className="text-lg font-medium tracking-tight text-slate-100 sm:text-xl">
+              <motion.div
+                className="desktop-rail-intro mt-4 max-w-xl space-y-4"
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+                }}
+              >
+                <h2 className="heading-display max-w-md text-lg font-semibold tracking-tight text-slate-100 sm:text-xl">
                   {siteConfig.role}
                 </h2>
                 <p className="max-w-md text-base leading-relaxed text-slate-300">
                   {siteConfig.tagline}
                 </p>
                 <p className="max-w-sm text-sm leading-relaxed text-slate-400">
-                  MS Computer Engineering at NYU. Building agentic AI systems,
-                  LLM products, and full-stack experiences that stay fast,
-                  readable, and production-ready.
+                  NYU graduate student focused on agentic AI, RAG, multimodal
+                  learning, and product-quality engineering.
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <motion.div
+                className="desktop-rail-actions mt-6 flex flex-wrap gap-3 xl:mt-8"
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+                }}
+              >
                 <a
                   href="#projects"
-                  className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-accent/60 hover:bg-accent/10 hover:text-accent"
+                  className="button-primary"
                 >
                   View Projects
                 </a>
                 <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-white/30 hover:text-slate-100"
+                  href="#contact"
+                  className="button-secondary"
                 >
-                  {siteConfig.email}
+                  Contact Me
                 </a>
-              </div>
+              </motion.div>
 
-              <nav aria-label="Main navigation" className="mt-16 hidden lg:block">
+              <motion.div
+                className="desktop-rail-meta mt-6 grid max-w-md grid-cols-1 gap-3 text-sm text-slate-400 sm:grid-cols-2 xl:mt-8"
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+                }}
+              >
+                <div>
+                  <p className="eyebrow-label">Current Focus</p>
+                  <p className="mt-1 text-slate-300">
+                    RAG, agents, evals, product UX
+                  </p>
+                </div>
+                <div>
+                  <p className="eyebrow-label">Open To</p>
+                  <p className="mt-1 text-slate-300">
+                    AI/ML and research engineering roles
+                  </p>
+                </div>
+              </motion.div>
+
+              <nav aria-label="Main navigation" className="desktop-rail-nav mt-12 hidden lg:block xl:mt-16">
                 <ul className="w-max" role="list">
                   {navLinks.map((link) => {
                     const id = link.href.replace("#", "");
@@ -80,7 +135,7 @@ export default function Sidebar() {
                           }`}
                         >
                           <span
-                            className={`mr-4 block h-px transition-all duration-300 ${
+                            className={`mr-4 block h-px transition-all duration-500 ${
                               isActive
                                 ? "w-16 bg-slate-100"
                                 : "w-8 bg-slate-600 group-hover:w-16 group-hover:bg-slate-200"
@@ -94,9 +149,15 @@ export default function Sidebar() {
                   })}
                 </ul>
               </nav>
-            </div>
+            </motion.div>
 
-            <div className="mt-10 flex items-center gap-5 lg:mt-0" aria-label="Social links">
+            <motion.div
+              className="desktop-rail-social relative z-10 mt-8 flex items-center gap-5 lg:mt-0"
+              aria-label="Social links"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease, delay: 0.35 }}
+            >
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -109,7 +170,7 @@ export default function Sidebar() {
                   <SocialIcon icon={social.icon} />
                 </a>
               ))}
-            </div>
+            </motion.div>
           </>
         )}
       </ScrollSpy>

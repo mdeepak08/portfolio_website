@@ -23,6 +23,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *.log
+.playwright-cli/
 
 # OS / editor files
 .DS_Store

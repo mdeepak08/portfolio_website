@@ -14,6 +14,7 @@ export interface ExperienceEntry {
   role: string;
   company: string;
   location: string;
+  highlight?: string;
   bullets: string[];
   tech: string[];
 }
@@ -22,6 +23,10 @@ export interface Project {
   id: string;
   title: string;
   tagline: string;
+  summary?: string;
+  architecture?: string;
+  impact?: string;
+  status?: string;
   description: string[];
   tech: string[];
   links?: {
